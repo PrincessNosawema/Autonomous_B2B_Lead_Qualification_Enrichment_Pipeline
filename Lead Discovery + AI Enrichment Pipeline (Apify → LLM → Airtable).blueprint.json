@@ -1,0 +1,2501 @@
+{
+    "name": "Lead Discovery + AI Enrichment Pipeline (Apify → LLM → Airtable)",
+    "flow": [
+        {
+            "id": 1,
+            "module": "apify:finishedActorRuns",
+            "version": 1,
+            "parameters": {
+                "__IMTHOOK__": 3669940
+            },
+            "mapper": {},
+            "metadata": {
+                "designer": {
+                    "x": 211,
+                    "y": 13
+                },
+                "restore": {
+                    "parameters": {
+                        "__IMTHOOK__": {
+                            "data": {
+                                "editable": "false"
+                            },
+                            "label": "My Finished Actor Run webhook"
+                        }
+                    }
+                },
+                "parameters": [
+                    {
+                        "name": "__IMTHOOK__",
+                        "type": "hook:apify",
+                        "label": "Webhook",
+                        "required": true
+                    }
+                ]
+            }
+        },
+        {
+            "id": 2,
+            "module": "apify:fetchDatasetItems",
+            "version": 1,
+            "parameters": {
+                "__IMTCONN__": 13247501
+            },
+            "mapper": {
+                "type": "clean",
+                "limit": "100",
+                "format": "json",
+                "datasetId": "{{1.defaultDatasetId}}"
+            },
+            "metadata": {
+                "designer": {
+                    "x": 552,
+                    "y": -161
+                },
+                "restore": {
+                    "expect": {
+                        "type": {
+                            "mode": "chose",
+                            "label": "Clean"
+                        },
+                        "format": {
+                            "mode": "chose",
+                            "label": "JSON"
+                        }
+                    },
+                    "parameters": {
+                        "__IMTCONN__": {
+                            "data": {
+                                "scoped": "true",
+                                "connection": "apify"
+                            },
+                            "label": "My Apify API Token connection (princessnosawema@gmail.com)"
+                        }
+                    }
+                },
+                "parameters": [
+                    {
+                        "name": "__IMTCONN__",
+                        "type": "account:apify2,apify",
+                        "label": "Connection",
+                        "required": true
+                    }
+                ],
+                "expect": [
+                    {
+                        "name": "datasetId",
+                        "type": "text",
+                        "label": "Dataset ID",
+                        "required": true
+                    },
+                    {
+                        "name": "type",
+                        "type": "select",
+                        "label": "Data transformation",
+                        "required": true,
+                        "validate": {
+                            "enum": [
+                                "clean",
+                                "simplified",
+                                "none"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "format",
+                        "type": "select",
+                        "label": "Format",
+                        "required": true,
+                        "validate": {
+                            "enum": [
+                                "json",
+                                "csv",
+                                "html",
+                                "xml",
+                                "rss",
+                                "xlsx"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "limit",
+                        "type": "uinteger",
+                        "label": "Limit",
+                        "validate": {
+                            "max": 100000,
+                            "min": 1
+                        }
+                    },
+                    {
+                        "name": "offset",
+                        "type": "uinteger",
+                        "label": "Offset",
+                        "validate": {
+                            "min": 0
+                        }
+                    }
+                ]
+            }
+        },
+        {
+            "id": 20,
+            "module": "builtin:BasicAggregator",
+            "version": 1,
+            "parameters": {
+                "feeder": 2
+            },
+            "mapper": {
+                "id": "{{1.id}}",
+                "cid": "{{2.cid}}",
+                "fid": "{{2.fid}}",
+                "url": "{{2.url}}",
+                "city": "{{2.city}}",
+                "meta": "{{1.meta}}",
+                "rank": "{{2.rank}}",
+                "actId": "{{1.actId}}",
+                "depth": "{{2.depth}}",
+                "kgmid": "{{2.kgmid}}",
+                "phone": "{{2.phone}}",
+                "price": "{{2.price}}",
+                "state": "{{2.state}}",
+                "stats": "{{1.stats}}",
+                "title": "{{2.title}}",
+                "domain": "{{2.domain}}",
+                "emails": "{{2.emails}}",
+                "phones": "{{2.phones}}",
+                "status": "{{1.status}}",
+                "street": "{{2.street}}",
+                "userId": "{{1.userId}}",
+                "actorId": "{{1.actorId}}",
+                "address": "{{2.address}}",
+                "buildId": "{{1.buildId}}",
+                "options": "{{1.options}}",
+                "placeId": "{{2.placeId}}",
+                "reddits": "{{2.reddits}}",
+                "reviews": "{{2.reviews}}",
+                "threads": "{{2.threads}}",
+                "tiktoks": "{{2.tiktoks}}",
+                "website": "{{2.website}}",
+                "discords": "{{2.discords}}",
+                "exitCode": "{{1.exitCode}}",
+                "hotelAds": "{{2.hotelAds}}",
+                "imageUrl": "{{2.imageUrl}}",
+                "language": "{{2.language}}",
+                "location": "{{2.location}}",
+                "twitters": "{{2.twitters}}",
+                "youtubes": "{{2.youtubes}}",
+                "facebooks": "{{2.facebooks}}",
+                "gasPrices": "{{2.gasPrices}}",
+                "linkedIns": "{{2.linkedIns}}",
+                "scrapedAt": "{{2.scrapedAt}}",
+                "snapchats": "{{2.snapchats}}",
+                "startedAt": "{{1.startedAt}}",
+                "telegrams": "{{2.telegrams}}",
+                "whatsapps": "{{2.whatsapps}}",
+                "categories": "{{2.categories}}",
+                "consoleUrl": "{{1.consoleUrl}}",
+                "finishedAt": "{{1.finishedAt}}",
+                "instagrams": "{{2.instagrams}}",
+                "pinterests": "{{2.pinterests}}",
+                "placesTags": "{{2.placesTags}}",
+                "postalCode": "{{2.postalCode}}",
+                "totalScore": "{{2.totalScore}}",
+                "buildNumber": "{{1.buildNumber}}",
+                "countryCode": "{{2.countryCode}}",
+                "imagesCount": "{{2.imagesCount}}",
+                "pricingInfo": "{{1.pricingInfo}}",
+                "reviewsTags": "{{2.reviewsTags}}",
+                "scrapedUrls": "{{2.scrapedUrls}}",
+                "__IMTINDEX__": "{{2.`__IMTINDEX__`}}",
+                "categoryName": "{{2.categoryName}}",
+                "containerUrl": "{{1.containerUrl}}",
+                "neighborhood": "{{2.neighborhood}}",
+                "openingHours": "{{2.openingHours}}",
+                "reviewsCount": "{{2.reviewsCount}}",
+                "searchString": "{{2.searchString}}",
+                "__IMTLENGTH__": "{{2.`__IMTLENGTH__`}}",
+                "generalAccess": "{{1.generalAccess}}",
+                "googleFoodUrl": "{{2.googleFoodUrl}}",
+                "searchPageUrl": "{{2.searchPageUrl}}",
+                "statusMessage": "{{1.statusMessage}}",
+                "usageTotalUsd": "{{1.usageTotalUsd}}",
+                "additionalInfo": "{{2.additionalInfo}}",
+                "imageCategories": "{{2.imageCategories}}",
+                "isAdvertisement": "{{2.isAdvertisement}}",
+                "leadsEnrichment": "{{2.leadsEnrichment}}",
+                "phonesUncertain": "{{2.phonesUncertain}}",
+                "defaultDatasetId": "{{1.defaultDatasetId}}",
+                "peopleAlsoSearch": "{{2.peopleAlsoSearch}}",
+                "phoneUnformatted": "{{2.phoneUnformatted}}",
+                "claimThisBusiness": "{{2.claimThisBusiness}}",
+                "permanentlyClosed": "{{2.permanentlyClosed}}",
+                "temporarilyClosed": "{{2.temporarilyClosed}}",
+                "chargedEventCounts": "{{1.chargedEventCounts}}",
+                "defaultRequestQueueId": "{{1.defaultRequestQueueId}}",
+                "defaultKeyValueStoreId": "{{1.defaultKeyValueStoreId}}",
+                "isStatusMessageTerminal": "{{1.isStatusMessageTerminal}}",
+                "platformUsageBillingModel": "{{1.platformUsageBillingModel}}",
+                "accountedChargedEventCounts": "{{1.accountedChargedEventCounts}}"
+            },
+            "metadata": {
+                "designer": {
+                    "x": 876,
+                    "y": 24
+                },
+                "restore": {
+                    "extra": {
+                        "feeder": {
+                            "label": "Apify - Get Dataset Items [2]"
+                        },
+                        "target": {
+                            "label": "Custom"
+                        }
+                    }
+                }
+            }
+        },
+        {
+            "id": 3,
+            "module": "builtin:BasicFeeder",
+            "version": 1,
+            "parameters": {},
+            "mapper": {
+                "array": "{{20.array}}"
+            },
+            "metadata": {
+                "designer": {
+                    "x": 1176,
+                    "y": 24
+                },
+                "restore": {
+                    "expect": {
+                        "array": {
+                            "mode": "edit"
+                        }
+                    }
+                },
+                "expect": [
+                    {
+                        "mode": "edit",
+                        "name": "array",
+                        "spec": [],
+                        "type": "array",
+                        "label": "Array"
+                    }
+                ]
+            }
+        },
+        {
+            "id": 8,
+            "module": "gemini-ai:createACompletionGeminiPro",
+            "version": 1,
+            "parameters": {
+                "__IMTCONN__": 13306901
+            },
+            "mapper": {
+                "model": "gemini-2.5-flash-lite",
+                "contents": [
+                    {
+                        "role": "user",
+                        "parts": [
+                            {
+                                "text": "Role: You are an expert Automation Consultant. Your goal is to identify the highest-quality, most established prospects ready for high-value automation solutions (High-Ticket Sales).\n\nTask: Analyze the following lead data extracted from Google Maps to categorize the business based on its establishment and professionalism.\n\nLead Data:\n- Business Name: {{3.title}}\n- Industry: {{3.categoryName}}\n- Location: {{3.city}}, {{3.state}}\n- Website: {{3.website}}\n- Rating: {{3.totalScore}}\n- Review Count: {{3.reviewsCount}}\n- Email: {{if(length(3.emails) > 0; first(3.emails); \"Not found\")}}\n- Phone: {{3.phone}}\n\nInstructions:\n1. Determine the \"Lead Quality\" (Hot, Warm, Cold) based on the criteria for established, high-quality prospects:\n   - HOT (Perfect Lead): Has a Rating >= 4.0, Review Count >= 10, Website is present, AND the Email is a professional domain address (not Gmail/Yahoo/etc.).\n   - WARM (Just There): Has a Rating between 3.5 and 3.9, OR Review Count between 5 and 10. They are established but show minor gaps.\n   - COLD (Not Good Enough): Rating is <= 3.4, OR the Website is missing, OR Email is empty/generic. These leads require foundational work first, making them low-value for high-ticket automation.\n\n2. Provide specific \"Insights\" detailing *why* the lead is categorized as such (e.g., \"High quality due to excellent rating and claimed profile\").\n\n3. Formulate \"Outreach Strategy\" 2-3 for the business. This must pitch a **high-value automation or systemization service** (e.g., \"Implement client onboarding automation\" or \"Integrate CRM with calendar and payment systems\").\n\nOutput Format:\nReturn ONLY a raw JSON object with no Markdown formatting (no code blocks).\n{\n  \"lead_quality\": \"Hot/Warm/Cold\",\n  \"insights\": \"Your analysis here\",\n  \"outreach_strategy\": \"Your strategy here\"\n}\n",
+                                "type": "text"
+                            }
+                        ]
+                    }
+                ],
+                "generationConfig": {
+                    "imageConfig": {},
+                    "temperature": "0.2",
+                    "thinkingConfig": {},
+                    "maxOutputTokens": "1000",
+                    "responseMimeType": "application/json",
+                    "new_responseSchema": [
+                        {
+                            "type": "string",
+                            "required": true,
+                            "property_name": "lead_quality"
+                        },
+                        {
+                            "type": "string",
+                            "array": false,
+                            "required": true,
+                            "property_name": "insights"
+                        },
+                        {
+                            "type": "string",
+                            "array": false,
+                            "required": true,
+                            "property_name": "outreach_strategy"
+                        }
+                    ]
+                },
+                "system_instruction": {}
+            },
+            "metadata": {
+                "designer": {
+                    "x": 1573,
+                    "y": 22
+                },
+                "restore": {
+                    "expect": {
+                        "model": {
+                            "mode": "chose",
+                            "label": "Gemini 2.5 Flash-Lite"
+                        },
+                        "contents": {
+                            "mode": "chose",
+                            "items": [
+                                {
+                                    "role": {
+                                        "mode": "chose",
+                                        "label": "User"
+                                    },
+                                    "parts": {
+                                        "mode": "chose",
+                                        "items": [
+                                            {
+                                                "type": {
+                                                    "mode": "chose",
+                                                    "label": "Text"
+                                                }
+                                            }
+                                        ]
+                                    }
+                                }
+                            ]
+                        },
+                        "url_context": {
+                            "mode": "chose"
+                        },
+                        "code_execution": {
+                            "mode": "chose"
+                        },
+                        "safetySettings": {
+                            "mode": "chose"
+                        },
+                        "generationConfig": {
+                            "nested": {
+                                "imageConfig": {
+                                    "nested": {
+                                        "imageSize": {
+                                            "mode": "chose",
+                                            "label": "Empty"
+                                        }
+                                    }
+                                },
+                                "stopSequences": {
+                                    "mode": "chose"
+                                },
+                                "thinkingConfig": {
+                                    "nested": {
+                                        "thinking_level": {
+                                            "mode": "chose",
+                                            "label": "Empty"
+                                        },
+                                        "include_thoughts": {
+                                            "mode": "chose"
+                                        }
+                                    }
+                                },
+                                "mediaResolution": {
+                                    "mode": "chose",
+                                    "label": "Empty"
+                                },
+                                "responseMimeType": {
+                                    "mode": "chose",
+                                    "label": "JSON Output"
+                                },
+                                "new_responseSchema": {
+                                    "mode": "chose",
+                                    "items": [
+                                        {
+                                            "type": {
+                                                "mode": "chose",
+                                                "label": "String",
+                                                "nested": [
+                                                    {
+                                                        "help": null,
+                                                        "name": "property_name",
+                                                        "spec": null,
+                                                        "type": "text",
+                                                        "label": "Property Name",
+                                                        "options": null,
+                                                        "required": true
+                                                    },
+                                                    {
+                                                        "help": null,
+                                                        "name": "description",
+                                                        "spec": null,
+                                                        "type": "text",
+                                                        "label": "Description",
+                                                        "options": null,
+                                                        "required": false
+                                                    },
+                                                    {
+                                                        "help": "The format is not being validated post generation. Add guidance in the prompt and/or property description.",
+                                                        "name": "format",
+                                                        "spec": null,
+                                                        "type": "select",
+                                                        "label": "Format",
+                                                        "options": [
+                                                            {
+                                                                "label": "Date-Time",
+                                                                "value": "date-time"
+                                                            },
+                                                            {
+                                                                "label": "Date",
+                                                                "value": "date"
+                                                            },
+                                                            {
+                                                                "label": "Time",
+                                                                "value": "time"
+                                                            },
+                                                            {
+                                                                "label": "Email",
+                                                                "value": "email"
+                                                            },
+                                                            {
+                                                                "label": "Hostname",
+                                                                "value": "hostname"
+                                                            },
+                                                            {
+                                                                "label": "IPv4",
+                                                                "value": "ipv4"
+                                                            },
+                                                            {
+                                                                "label": "IPv6",
+                                                                "value": "ipv6"
+                                                            },
+                                                            {
+                                                                "label": "URI",
+                                                                "value": "uri"
+                                                            },
+                                                            {
+                                                                "label": "UUID",
+                                                                "value": "uuid"
+                                                            },
+                                                            {
+                                                                "label": "Regex",
+                                                                "value": "regex"
+                                                            }
+                                                        ],
+                                                        "required": null
+                                                    },
+                                                    {
+                                                        "help": null,
+                                                        "name": "required",
+                                                        "spec": null,
+                                                        "type": "boolean",
+                                                        "label": "Required Property?",
+                                                        "options": null,
+                                                        "required": null
+                                                    },
+                                                    {
+                                                        "help": null,
+                                                        "name": "array",
+                                                        "spec": null,
+                                                        "type": "boolean",
+                                                        "label": "Make property an array?",
+                                                        "options": null,
+                                                        "required": null
+                                                    }
+                                                ]
+                                            },
+                                            "array": {
+                                                "mode": "chose"
+                                            },
+                                            "format": {
+                                                "mode": "chose",
+                                                "label": "Empty"
+                                            },
+                                            "required": {
+                                                "mode": "chose"
+                                            }
+                                        },
+                                        {
+                                            "type": {
+                                                "mode": "chose",
+                                                "label": "String",
+                                                "nested": [
+                                                    {
+                                                        "help": null,
+                                                        "name": "property_name",
+                                                        "spec": null,
+                                                        "type": "text",
+                                                        "label": "Property Name",
+                                                        "options": null,
+                                                        "required": true
+                                                    },
+                                                    {
+                                                        "help": null,
+                                                        "name": "description",
+                                                        "spec": null,
+                                                        "type": "text",
+                                                        "label": "Description",
+                                                        "options": null,
+                                                        "required": false
+                                                    },
+                                                    {
+                                                        "help": "The format is not being validated post generation. Add guidance in the prompt and/or property description.",
+                                                        "name": "format",
+                                                        "spec": null,
+                                                        "type": "select",
+                                                        "label": "Format",
+                                                        "options": [
+                                                            {
+                                                                "label": "Date-Time",
+                                                                "value": "date-time"
+                                                            },
+                                                            {
+                                                                "label": "Date",
+                                                                "value": "date"
+                                                            },
+                                                            {
+                                                                "label": "Time",
+                                                                "value": "time"
+                                                            },
+                                                            {
+                                                                "label": "Email",
+                                                                "value": "email"
+                                                            },
+                                                            {
+                                                                "label": "Hostname",
+                                                                "value": "hostname"
+                                                            },
+                                                            {
+                                                                "label": "IPv4",
+                                                                "value": "ipv4"
+                                                            },
+                                                            {
+                                                                "label": "IPv6",
+                                                                "value": "ipv6"
+                                                            },
+                                                            {
+                                                                "label": "URI",
+                                                                "value": "uri"
+                                                            },
+                                                            {
+                                                                "label": "UUID",
+                                                                "value": "uuid"
+                                                            },
+                                                            {
+                                                                "label": "Regex",
+                                                                "value": "regex"
+                                                            }
+                                                        ],
+                                                        "required": null
+                                                    },
+                                                    {
+                                                        "help": null,
+                                                        "name": "required",
+                                                        "spec": null,
+                                                        "type": "boolean",
+                                                        "label": "Required Property?",
+                                                        "options": null,
+                                                        "required": null
+                                                    },
+                                                    {
+                                                        "help": null,
+                                                        "name": "array",
+                                                        "spec": null,
+                                                        "type": "boolean",
+                                                        "label": "Make property an array?",
+                                                        "options": null,
+                                                        "required": null
+                                                    }
+                                                ]
+                                            },
+                                            "array": {
+                                                "mode": "chose"
+                                            },
+                                            "format": {
+                                                "mode": "chose",
+                                                "label": "Empty"
+                                            },
+                                            "required": {
+                                                "mode": "chose"
+                                            }
+                                        },
+                                        {
+                                            "type": {
+                                                "mode": "chose",
+                                                "label": "String",
+                                                "nested": [
+                                                    {
+                                                        "help": null,
+                                                        "name": "property_name",
+                                                        "spec": null,
+                                                        "type": "text",
+                                                        "label": "Property Name",
+                                                        "options": null,
+                                                        "required": true
+                                                    },
+                                                    {
+                                                        "help": null,
+                                                        "name": "description",
+                                                        "spec": null,
+                                                        "type": "text",
+                                                        "label": "Description",
+                                                        "options": null,
+                                                        "required": false
+                                                    },
+                                                    {
+                                                        "help": "The format is not being validated post generation. Add guidance in the prompt and/or property description.",
+                                                        "name": "format",
+                                                        "spec": null,
+                                                        "type": "select",
+                                                        "label": "Format",
+                                                        "options": [
+                                                            {
+                                                                "label": "Date-Time",
+                                                                "value": "date-time"
+                                                            },
+                                                            {
+                                                                "label": "Date",
+                                                                "value": "date"
+                                                            },
+                                                            {
+                                                                "label": "Time",
+                                                                "value": "time"
+                                                            },
+                                                            {
+                                                                "label": "Email",
+                                                                "value": "email"
+                                                            },
+                                                            {
+                                                                "label": "Hostname",
+                                                                "value": "hostname"
+                                                            },
+                                                            {
+                                                                "label": "IPv4",
+                                                                "value": "ipv4"
+                                                            },
+                                                            {
+                                                                "label": "IPv6",
+                                                                "value": "ipv6"
+                                                            },
+                                                            {
+                                                                "label": "URI",
+                                                                "value": "uri"
+                                                            },
+                                                            {
+                                                                "label": "UUID",
+                                                                "value": "uuid"
+                                                            },
+                                                            {
+                                                                "label": "Regex",
+                                                                "value": "regex"
+                                                            }
+                                                        ],
+                                                        "required": null
+                                                    },
+                                                    {
+                                                        "help": null,
+                                                        "name": "required",
+                                                        "spec": null,
+                                                        "type": "boolean",
+                                                        "label": "Required Property?",
+                                                        "options": null,
+                                                        "required": null
+                                                    },
+                                                    {
+                                                        "help": null,
+                                                        "name": "array",
+                                                        "spec": null,
+                                                        "type": "boolean",
+                                                        "label": "Make property an array?",
+                                                        "options": null,
+                                                        "required": null
+                                                    }
+                                                ]
+                                            },
+                                            "array": {
+                                                "mode": "chose"
+                                            },
+                                            "format": {
+                                                "mode": "chose",
+                                                "label": "Empty"
+                                            },
+                                            "required": {
+                                                "mode": "chose"
+                                            }
+                                        }
+                                    ]
+                                },
+                                "responseModalities": {
+                                    "mode": "chose"
+                                }
+                            }
+                        },
+                        "system_instruction": {
+                            "nested": {
+                                "parts": {
+                                    "mode": "chose"
+                                }
+                            }
+                        },
+                        "google_maps_context": {
+                            "mode": "chose"
+                        },
+                        "google_search_context": {
+                            "mode": "chose"
+                        },
+                        "file_search_store_context": {
+                            "mode": "chose"
+                        },
+                        "function_declarations_context": {
+                            "mode": "chose"
+                        }
+                    },
+                    "parameters": {
+                        "__IMTCONN__": {
+                            "data": {
+                                "scoped": "true",
+                                "connection": "gemini-ai-q9zyjp"
+                            },
+                            "label": "My Gem"
+                        }
+                    }
+                },
+                "parameters": [
+                    {
+                        "name": "__IMTCONN__",
+                        "type": "account:gemini-ai-q9zyjp",
+                        "label": "Connection",
+                        "required": true
+                    }
+                ],
+                "expect": [
+                    {
+                        "name": "model",
+                        "type": "select",
+                        "label": "AI Model",
+                        "required": true
+                    },
+                    {
+                        "name": "contents",
+                        "spec": [
+                            {
+                                "name": "role",
+                                "type": "select",
+                                "label": "Role",
+                                "options": [
+                                    {
+                                        "label": "User",
+                                        "value": "user"
+                                    },
+                                    {
+                                        "label": "Model",
+                                        "value": "model"
+                                    }
+                                ]
+                            },
+                            {
+                                "name": "parts",
+                                "spec": [
+                                    {
+                                        "name": "type",
+                                        "type": "select",
+                                        "label": "Message Type",
+                                        "options": [
+                                            {
+                                                "label": "Text",
+                                                "value": "text",
+                                                "nested": [
+                                                    {
+                                                        "name": "text",
+                                                        "type": "text",
+                                                        "label": "Text",
+                                                        "required": false
+                                                    }
+                                                ]
+                                            },
+                                            {
+                                                "label": "File",
+                                                "value": "file",
+                                                "nested": [
+                                                    {
+                                                        "name": "file_data",
+                                                        "spec": [
+                                                            {
+                                                                "name": "mime_type",
+                                                                "type": "text",
+                                                                "label": "Mime Type",
+                                                                "required": false
+                                                            },
+                                                            {
+                                                                "help": "You get this from the 'Upload a File' module.",
+                                                                "name": "file_uri",
+                                                                "type": "text",
+                                                                "label": "File URI",
+                                                                "required": false
+                                                            }
+                                                        ],
+                                                        "type": "collection",
+                                                        "label": "File Data",
+                                                        "required": false
+                                                    }
+                                                ]
+                                            },
+                                            {
+                                                "label": "Function Call",
+                                                "value": "functionCall",
+                                                "nested": [
+                                                    {
+                                                        "name": "functionCall",
+                                                        "spec": [
+                                                            {
+                                                                "help": "The name of the function to call.",
+                                                                "name": "name",
+                                                                "type": "text",
+                                                                "label": "Name",
+                                                                "required": true,
+                                                                "validate": {
+                                                                    "max": 64
+                                                                }
+                                                            },
+                                                            {
+                                                                "help": "The function parameters and values in JSON object format.",
+                                                                "name": "args",
+                                                                "type": "json",
+                                                                "label": "Arguments"
+                                                            },
+                                                            {
+                                                                "help": "The unique ID of the function call.",
+                                                                "name": "id",
+                                                                "type": "text",
+                                                                "label": "Function Call ID"
+                                                            }
+                                                        ],
+                                                        "type": "collection",
+                                                        "label": "Function Call"
+                                                    }
+                                                ]
+                                            },
+                                            {
+                                                "label": "Function Response",
+                                                "value": "functionResponse",
+                                                "nested": [
+                                                    {
+                                                        "name": "functionResponse",
+                                                        "spec": [
+                                                            {
+                                                                "help": "The name of the function to call.",
+                                                                "name": "name",
+                                                                "type": "text",
+                                                                "label": "Name",
+                                                                "required": true,
+                                                                "validate": {
+                                                                    "max": 64
+                                                                }
+                                                            },
+                                                            {
+                                                                "help": "The function response in JSON object format.",
+                                                                "name": "response",
+                                                                "type": "json",
+                                                                "label": "Response",
+                                                                "required": true
+                                                            }
+                                                        ],
+                                                        "type": "collection",
+                                                        "label": "Function Response"
+                                                    }
+                                                ]
+                                            }
+                                        ]
+                                    },
+                                    {
+                                        "name": "thoughtSignature",
+                                        "type": "text",
+                                        "label": "Thought Signature"
+                                    }
+                                ],
+                                "type": "array",
+                                "label": "Parts"
+                            }
+                        ],
+                        "type": "array",
+                        "label": "Messages",
+                        "required": true
+                    },
+                    {
+                        "name": "system_instruction",
+                        "spec": [
+                            {
+                                "name": "parts",
+                                "spec": {
+                                    "name": "value",
+                                    "spec": [
+                                        {
+                                            "name": "text",
+                                            "type": "text",
+                                            "label": "Value"
+                                        }
+                                    ],
+                                    "type": "collection",
+                                    "label": "Prompt"
+                                },
+                                "type": "array",
+                                "label": "Prompts"
+                            }
+                        ],
+                        "type": "collection",
+                        "label": "System Instructions"
+                    },
+                    {
+                        "name": "safetySettings",
+                        "spec": [
+                            {
+                                "name": "category",
+                                "type": "select",
+                                "label": "Category",
+                                "options": [
+                                    {
+                                        "label": "Harassment content",
+                                        "value": "HARM_CATEGORY_HARASSMENT"
+                                    },
+                                    {
+                                        "label": "Hate speech and content",
+                                        "value": "HARM_CATEGORY_HATE_SPEECH"
+                                    },
+                                    {
+                                        "label": "Sexually explicit content.",
+                                        "value": "HARM_CATEGORY_SEXUALLY_EXPLICIT"
+                                    },
+                                    {
+                                        "label": "Dangerous content:",
+                                        "value": "HARM_CATEGORY_DANGEROUS_CONTENT"
+                                    }
+                                ]
+                            },
+                            {
+                                "name": "threshold",
+                                "type": "select",
+                                "label": "Threshold",
+                                "options": [
+                                    {
+                                        "label": "Block low and above.",
+                                        "value": "BLOCK_LOW_AND_ABOVE"
+                                    },
+                                    {
+                                        "label": "Block medium and above.",
+                                        "value": "BLOCK_MEDIUM_AND_ABOVE"
+                                    },
+                                    {
+                                        "label": "Block only high.",
+                                        "value": "BLOCK_ONLY_HIGH"
+                                    },
+                                    {
+                                        "label": "Block none.",
+                                        "value": "BLOCK_NONE"
+                                    }
+                                ]
+                            }
+                        ],
+                        "type": "array",
+                        "label": "Safety Settings"
+                    },
+                    {
+                        "name": "generationConfig",
+                        "spec": [
+                            {
+                                "name": "stopSequences",
+                                "spec": {
+                                    "name": "value",
+                                    "type": "text",
+                                    "label": "Stop Sequence"
+                                },
+                                "type": "array",
+                                "label": "Stop Sequences"
+                            },
+                            {
+                                "name": "responseModalities",
+                                "type": "select",
+                                "label": "Response Modalities",
+                                "multiple": true,
+                                "validate": {
+                                    "enum": [
+                                        "text",
+                                        "image"
+                                    ]
+                                }
+                            },
+                            {
+                                "name": "maxOutputTokens",
+                                "type": "number",
+                                "label": "Max Output Tokens"
+                            },
+                            {
+                                "name": "temperature",
+                                "type": "number",
+                                "label": "Temperature",
+                                "validate": {
+                                    "max": 1,
+                                    "min": 0
+                                }
+                            },
+                            {
+                                "name": "topP",
+                                "type": "number",
+                                "label": "Top P",
+                                "validate": {
+                                    "max": 1,
+                                    "min": 0
+                                }
+                            },
+                            {
+                                "name": "topK",
+                                "type": "number",
+                                "label": "Top K"
+                            },
+                            {
+                                "name": "thinkingConfig",
+                                "spec": [
+                                    {
+                                        "name": "thinkingBudget",
+                                        "type": "number",
+                                        "label": "Thinking Budget"
+                                    },
+                                    {
+                                        "name": "include_thoughts",
+                                        "type": "boolean",
+                                        "label": "Include Thoughts"
+                                    },
+                                    {
+                                        "name": "thinking_level",
+                                        "type": "select",
+                                        "label": "Thinking Level",
+                                        "validate": {
+                                            "enum": [
+                                                "low",
+                                                "high"
+                                            ]
+                                        }
+                                    }
+                                ],
+                                "type": "collection",
+                                "label": "Thinking Config"
+                            },
+                            {
+                                "name": "mediaResolution",
+                                "type": "select",
+                                "label": "Media Resolution",
+                                "validate": {
+                                    "enum": [
+                                        "media_resolution_low",
+                                        "media_resolution_medium",
+                                        "media_resolution_high"
+                                    ]
+                                }
+                            },
+                            {
+                                "name": "imageConfig",
+                                "spec": [
+                                    {
+                                        "name": "imageSize",
+                                        "type": "select",
+                                        "label": "Image Size",
+                                        "validate": {
+                                            "enum": [
+                                                "1K",
+                                                "2K",
+                                                "4K"
+                                            ]
+                                        }
+                                    }
+                                ],
+                                "type": "collection",
+                                "label": "Image Configuration"
+                            },
+                            {
+                                "name": "responseMimeType",
+                                "type": "select",
+                                "label": "Response Format"
+                            },
+                            {
+                                "name": "responseSchema",
+                                "type": "any",
+                                "label": "Response Schema (Deprecated)"
+                            },
+                            {
+                                "name": "new_responseSchema",
+                                "spec": [
+                                    {
+                                        "name": "type",
+                                        "type": "select",
+                                        "label": "Value Type",
+                                        "options": [
+                                            {
+                                                "label": "String",
+                                                "value": "string",
+                                                "nested": "rpc://gemini-ai/1/createResponseSchema?type=string"
+                                            },
+                                            {
+                                                "label": "Enum",
+                                                "value": "enum",
+                                                "nested": "rpc://gemini-ai/1/createResponseSchema?type=enum"
+                                            },
+                                            {
+                                                "label": "Number",
+                                                "value": "number",
+                                                "nested": "rpc://gemini-ai/1/createResponseSchema?type=number"
+                                            },
+                                            {
+                                                "label": "Integer",
+                                                "value": "integer",
+                                                "nested": "rpc://gemini-ai/1/createResponseSchema?type=integer"
+                                            },
+                                            {
+                                                "label": "Boolean",
+                                                "value": "boolean",
+                                                "nested": "rpc://gemini-ai/1/createResponseSchema?type=boolean"
+                                            },
+                                            {
+                                                "label": "Object",
+                                                "value": "object",
+                                                "nested": "rpc://gemini-ai/1/createResponseSchema?type=object"
+                                            }
+                                        ]
+                                    }
+                                ],
+                                "type": "array",
+                                "label": "Response Schema"
+                            }
+                        ],
+                        "type": "collection",
+                        "label": "Generation configurations"
+                    },
+                    {
+                        "name": "tools",
+                        "type": "any",
+                        "label": "Tools"
+                    },
+                    {
+                        "name": "tool_config",
+                        "type": "any",
+                        "label": "Tool Config"
+                    },
+                    {
+                        "name": "function_declarations_context",
+                        "type": "boolean",
+                        "label": "Function Declarations Grounding"
+                    },
+                    {
+                        "name": "url_context",
+                        "type": "boolean",
+                        "label": "URL Context"
+                    },
+                    {
+                        "name": "google_search_context",
+                        "type": "boolean",
+                        "label": "Google Search Grounding"
+                    },
+                    {
+                        "name": "code_execution",
+                        "type": "boolean",
+                        "label": "Code Execution"
+                    },
+                    {
+                        "name": "google_maps_context",
+                        "type": "boolean",
+                        "label": "Google Maps Grounding"
+                    },
+                    {
+                        "name": "file_search_store_context",
+                        "type": "boolean",
+                        "label": "File Search Store Context"
+                    },
+                    {
+                        "name": "model",
+                        "type": "select",
+                        "label": "AI Model",
+                        "required": true
+                    },
+                    {
+                        "name": "contents",
+                        "spec": [
+                            {
+                                "name": "role",
+                                "type": "select",
+                                "label": "Role",
+                                "options": [
+                                    {
+                                        "label": "User",
+                                        "value": "user"
+                                    },
+                                    {
+                                        "label": "Model",
+                                        "value": "model"
+                                    }
+                                ]
+                            },
+                            {
+                                "name": "parts",
+                                "spec": [
+                                    {
+                                        "name": "type",
+                                        "type": "select",
+                                        "label": "Message Type",
+                                        "options": [
+                                            {
+                                                "label": "Text",
+                                                "value": "text",
+                                                "nested": [
+                                                    {
+                                                        "name": "text",
+                                                        "type": "text",
+                                                        "label": "Text",
+                                                        "required": false
+                                                    }
+                                                ]
+                                            },
+                                            {
+                                                "label": "File",
+                                                "value": "file",
+                                                "nested": [
+                                                    {
+                                                        "name": "file_data",
+                                                        "spec": [
+                                                            {
+                                                                "name": "mime_type",
+                                                                "type": "text",
+                                                                "label": "Mime Type",
+                                                                "required": false
+                                                            },
+                                                            {
+                                                                "help": "You get this from the 'Upload a File' module.",
+                                                                "name": "file_uri",
+                                                                "type": "text",
+                                                                "label": "File URI",
+                                                                "required": false
+                                                            }
+                                                        ],
+                                                        "type": "collection",
+                                                        "label": "File Data",
+                                                        "required": false
+                                                    }
+                                                ]
+                                            },
+                                            {
+                                                "label": "Function Call",
+                                                "value": "functionCall",
+                                                "nested": [
+                                                    {
+                                                        "name": "functionCall",
+                                                        "spec": [
+                                                            {
+                                                                "help": "The name of the function to call.",
+                                                                "name": "name",
+                                                                "type": "text",
+                                                                "label": "Name",
+                                                                "required": true,
+                                                                "validate": {
+                                                                    "max": 64
+                                                                }
+                                                            },
+                                                            {
+                                                                "help": "The function parameters and values in JSON object format.",
+                                                                "name": "args",
+                                                                "type": "json",
+                                                                "label": "Arguments"
+                                                            },
+                                                            {
+                                                                "help": "The unique ID of the function call.",
+                                                                "name": "id",
+                                                                "type": "text",
+                                                                "label": "Function Call ID"
+                                                            }
+                                                        ],
+                                                        "type": "collection",
+                                                        "label": "Function Call"
+                                                    }
+                                                ]
+                                            },
+                                            {
+                                                "label": "Function Response",
+                                                "value": "functionResponse",
+                                                "nested": [
+                                                    {
+                                                        "name": "functionResponse",
+                                                        "spec": [
+                                                            {
+                                                                "help": "The name of the function to call.",
+                                                                "name": "name",
+                                                                "type": "text",
+                                                                "label": "Name",
+                                                                "required": true,
+                                                                "validate": {
+                                                                    "max": 64
+                                                                }
+                                                            },
+                                                            {
+                                                                "help": "The function response in JSON object format.",
+                                                                "name": "response",
+                                                                "type": "json",
+                                                                "label": "Response",
+                                                                "required": true
+                                                            }
+                                                        ],
+                                                        "type": "collection",
+                                                        "label": "Function Response"
+                                                    }
+                                                ]
+                                            }
+                                        ]
+                                    },
+                                    {
+                                        "name": "thoughtSignature",
+                                        "type": "text",
+                                        "label": "Thought Signature"
+                                    }
+                                ],
+                                "type": "array",
+                                "label": "Parts"
+                            }
+                        ],
+                        "type": "array",
+                        "label": "Messages",
+                        "required": true
+                    },
+                    {
+                        "name": "system_instruction",
+                        "spec": [
+                            {
+                                "name": "parts",
+                                "spec": {
+                                    "name": "value",
+                                    "spec": [
+                                        {
+                                            "name": "text",
+                                            "type": "text",
+                                            "label": "Value"
+                                        }
+                                    ],
+                                    "type": "collection",
+                                    "label": "Prompt"
+                                },
+                                "type": "array",
+                                "label": "Prompts"
+                            }
+                        ],
+                        "type": "collection",
+                        "label": "System Instructions"
+                    },
+                    {
+                        "name": "safetySettings",
+                        "spec": [
+                            {
+                                "name": "category",
+                                "type": "select",
+                                "label": "Category",
+                                "options": [
+                                    {
+                                        "label": "Harassment content",
+                                        "value": "HARM_CATEGORY_HARASSMENT"
+                                    },
+                                    {
+                                        "label": "Hate speech and content",
+                                        "value": "HARM_CATEGORY_HATE_SPEECH"
+                                    },
+                                    {
+                                        "label": "Sexually explicit content.",
+                                        "value": "HARM_CATEGORY_SEXUALLY_EXPLICIT"
+                                    },
+                                    {
+                                        "label": "Dangerous content:",
+                                        "value": "HARM_CATEGORY_DANGEROUS_CONTENT"
+                                    }
+                                ]
+                            },
+                            {
+                                "name": "threshold",
+                                "type": "select",
+                                "label": "Threshold",
+                                "options": [
+                                    {
+                                        "label": "Block low and above.",
+                                        "value": "BLOCK_LOW_AND_ABOVE"
+                                    },
+                                    {
+                                        "label": "Block medium and above.",
+                                        "value": "BLOCK_MEDIUM_AND_ABOVE"
+                                    },
+                                    {
+                                        "label": "Block only high.",
+                                        "value": "BLOCK_ONLY_HIGH"
+                                    },
+                                    {
+                                        "label": "Block none.",
+                                        "value": "BLOCK_NONE"
+                                    }
+                                ]
+                            }
+                        ],
+                        "type": "array",
+                        "label": "Safety Settings"
+                    },
+                    {
+                        "name": "generationConfig",
+                        "spec": [
+                            {
+                                "name": "stopSequences",
+                                "spec": {
+                                    "name": "value",
+                                    "type": "text",
+                                    "label": "Stop Sequence"
+                                },
+                                "type": "array",
+                                "label": "Stop Sequences"
+                            },
+                            {
+                                "name": "responseModalities",
+                                "type": "select",
+                                "label": "Response Modalities",
+                                "multiple": true,
+                                "validate": {
+                                    "enum": [
+                                        "text",
+                                        "image"
+                                    ]
+                                }
+                            },
+                            {
+                                "name": "maxOutputTokens",
+                                "type": "number",
+                                "label": "Max Output Tokens"
+                            },
+                            {
+                                "name": "temperature",
+                                "type": "number",
+                                "label": "Temperature",
+                                "validate": {
+                                    "max": 1,
+                                    "min": 0
+                                }
+                            },
+                            {
+                                "name": "topP",
+                                "type": "number",
+                                "label": "Top P",
+                                "validate": {
+                                    "max": 1,
+                                    "min": 0
+                                }
+                            },
+                            {
+                                "name": "topK",
+                                "type": "number",
+                                "label": "Top K"
+                            },
+                            {
+                                "name": "thinkingConfig",
+                                "spec": [
+                                    {
+                                        "name": "thinkingBudget",
+                                        "type": "number",
+                                        "label": "Thinking Budget"
+                                    },
+                                    {
+                                        "name": "include_thoughts",
+                                        "type": "boolean",
+                                        "label": "Include Thoughts"
+                                    },
+                                    {
+                                        "name": "thinking_level",
+                                        "type": "select",
+                                        "label": "Thinking Level",
+                                        "validate": {
+                                            "enum": [
+                                                "low",
+                                                "high"
+                                            ]
+                                        }
+                                    }
+                                ],
+                                "type": "collection",
+                                "label": "Thinking Config"
+                            },
+                            {
+                                "name": "mediaResolution",
+                                "type": "select",
+                                "label": "Media Resolution",
+                                "validate": {
+                                    "enum": [
+                                        "media_resolution_low",
+                                        "media_resolution_medium",
+                                        "media_resolution_high"
+                                    ]
+                                }
+                            },
+                            {
+                                "name": "imageConfig",
+                                "spec": [
+                                    {
+                                        "name": "imageSize",
+                                        "type": "select",
+                                        "label": "Image Size",
+                                        "validate": {
+                                            "enum": [
+                                                "1K",
+                                                "2K",
+                                                "4K"
+                                            ]
+                                        }
+                                    }
+                                ],
+                                "type": "collection",
+                                "label": "Image Configuration"
+                            },
+                            {
+                                "name": "responseMimeType",
+                                "type": "select",
+                                "label": "Response Format"
+                            },
+                            {
+                                "name": "responseSchema",
+                                "type": "any",
+                                "label": "Response Schema (Deprecated)"
+                            },
+                            {
+                                "name": "new_responseSchema",
+                                "spec": [
+                                    {
+                                        "name": "type",
+                                        "type": "select",
+                                        "label": "Value Type",
+                                        "options": [
+                                            {
+                                                "label": "String",
+                                                "value": "string",
+                                                "nested": "rpc://gemini-ai/1/createResponseSchema?type=string"
+                                            },
+                                            {
+                                                "label": "Enum",
+                                                "value": "enum",
+                                                "nested": "rpc://gemini-ai/1/createResponseSchema?type=enum"
+                                            },
+                                            {
+                                                "label": "Number",
+                                                "value": "number",
+                                                "nested": "rpc://gemini-ai/1/createResponseSchema?type=number"
+                                            },
+                                            {
+                                                "label": "Integer",
+                                                "value": "integer",
+                                                "nested": "rpc://gemini-ai/1/createResponseSchema?type=integer"
+                                            },
+                                            {
+                                                "label": "Boolean",
+                                                "value": "boolean",
+                                                "nested": "rpc://gemini-ai/1/createResponseSchema?type=boolean"
+                                            },
+                                            {
+                                                "label": "Object",
+                                                "value": "object",
+                                                "nested": "rpc://gemini-ai/1/createResponseSchema?type=object"
+                                            }
+                                        ]
+                                    }
+                                ],
+                                "type": "array",
+                                "label": "Response Schema"
+                            }
+                        ],
+                        "type": "collection",
+                        "label": "Generation configurations"
+                    },
+                    {
+                        "name": "tools",
+                        "type": "any",
+                        "label": "Tools"
+                    },
+                    {
+                        "name": "tool_config",
+                        "type": "any",
+                        "label": "Tool Config"
+                    },
+                    {
+                        "name": "function_declarations_context",
+                        "type": "boolean",
+                        "label": "Function Declarations Grounding"
+                    },
+                    {
+                        "name": "url_context",
+                        "type": "boolean",
+                        "label": "URL Context"
+                    },
+                    {
+                        "name": "google_search_context",
+                        "type": "boolean",
+                        "label": "Google Search Grounding"
+                    },
+                    {
+                        "name": "code_execution",
+                        "type": "boolean",
+                        "label": "Code Execution"
+                    },
+                    {
+                        "name": "google_maps_context",
+                        "type": "boolean",
+                        "label": "Google Maps Grounding"
+                    },
+                    {
+                        "name": "file_search_store_context",
+                        "type": "boolean",
+                        "label": "File Search Store Context"
+                    }
+                ],
+                "advanced": true
+            }
+        },
+        {
+            "id": 9,
+            "module": "util:SetVariable2",
+            "version": 1,
+            "parameters": {},
+            "mapper": {
+                "name": "clean",
+                "scope": "roundtrip",
+                "value": "{{replace(replace(8.candidates[].content.parts[].text; \"```json\"; \"\"); \"```\"; \"\")}}"
+            },
+            "metadata": {
+                "designer": {
+                    "x": 1911,
+                    "y": 25
+                },
+                "restore": {
+                    "expect": {
+                        "scope": {
+                            "label": "One cycle"
+                        }
+                    }
+                },
+                "expect": [
+                    {
+                        "name": "name",
+                        "type": "text",
+                        "label": "Variable name",
+                        "required": true
+                    },
+                    {
+                        "name": "scope",
+                        "type": "select",
+                        "label": "Variable lifetime",
+                        "required": true,
+                        "validate": {
+                            "enum": [
+                                "roundtrip",
+                                "execution"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "value",
+                        "type": "any",
+                        "label": "Variable value"
+                    }
+                ],
+                "interface": [
+                    {
+                        "name": "clean",
+                        "type": "any",
+                        "label": "clean"
+                    }
+                ]
+            }
+        },
+        {
+            "id": 10,
+            "module": "json:ParseJSON",
+            "version": 1,
+            "parameters": {
+                "type": 506287
+            },
+            "mapper": {
+                "json": "{{9.clean}}"
+            },
+            "metadata": {
+                "designer": {
+                    "x": 2275,
+                    "y": 21
+                },
+                "restore": {
+                    "parameters": {
+                        "type": {
+                            "label": "My data output"
+                        }
+                    }
+                },
+                "parameters": [
+                    {
+                        "name": "type",
+                        "type": "udt",
+                        "label": "Data structure"
+                    }
+                ],
+                "expect": [
+                    {
+                        "name": "json",
+                        "type": "text",
+                        "label": "JSON string",
+                        "required": true
+                    }
+                ],
+                "interface": [
+                    {
+                        "help": "",
+                        "name": "lead_quality",
+                        "type": "text",
+                        "label": "Lead temperature",
+                        "default": null,
+                        "required": true,
+                        "multiline": false
+                    },
+                    {
+                        "help": "",
+                        "name": "insights",
+                        "type": "text",
+                        "label": "Insights",
+                        "default": null,
+                        "required": true,
+                        "multiline": false
+                    },
+                    {
+                        "help": "",
+                        "name": "outreach_strategy",
+                        "type": "text",
+                        "label": "Outreach strategy",
+                        "default": null,
+                        "required": true,
+                        "multiline": false
+                    }
+                ]
+            }
+        },
+        {
+            "id": 11,
+            "module": "airtable:ActionCreateRecord",
+            "version": 3,
+            "parameters": {
+                "__IMTCONN__": 13249212
+            },
+            "mapper": {
+                "base": "apphzB4bqKOmp8suv",
+                "table": "tblmVbh5kmr6fzdhk",
+                "record": {
+                    "fld2EGoz3PvfhYUoY": "{{3.phone}}",
+                    "fld2GjfvmqfZZzNHe": "{{if(length(3.emails) > 0; first(3.emails); \"Not found\")}}",
+                    "fldEWQreTxMhcqVdM": "{{10.lead_quality}}",
+                    "fldMEe9RuiQkJ8h7y": "{{3.totalScore}}",
+                    "fldTv22zKvWaQHQAJ": "{{3.categoryName}}",
+                    "fldWFDAWYimj4TtV8": "{{3.address}}",
+                    "flddF2U1L9B6xGe86": "{{10.outreach_strategy}}",
+                    "fldghSqn6Fl5ENy2Q": "{{3.title}}",
+                    "fldib7LUj8LoqXJcF": "{{3.website}}",
+                    "fldiprehecjtFzOau": "{{10.insights}}",
+                    "fldqeInPbF1aaiWKD": "{{3.reviewsCount}}"
+                },
+                "typecast": false,
+                "useColumnId": false
+            },
+            "metadata": {
+                "designer": {
+                    "x": 2690,
+                    "y": 26
+                },
+                "restore": {
+                    "expect": {
+                        "base": {
+                            "label": "B2B Leads"
+                        },
+                        "table": {
+                            "label": "Table 1",
+                            "nested": [
+                                {
+                                    "name": "record",
+                                    "spec": [
+                                        {
+                                            "name": "fldghSqn6Fl5ENy2Q",
+                                            "type": "text",
+                                            "label": "Business Name"
+                                        },
+                                        {
+                                            "name": "fldWFDAWYimj4TtV8",
+                                            "type": "text",
+                                            "label": "Address",
+                                            "multiline": true
+                                        },
+                                        {
+                                            "name": "fldTv22zKvWaQHQAJ",
+                                            "type": "text",
+                                            "label": "Industry"
+                                        },
+                                        {
+                                            "name": "fldib7LUj8LoqXJcF",
+                                            "type": "text",
+                                            "label": "Website"
+                                        },
+                                        {
+                                            "name": "fld2EGoz3PvfhYUoY",
+                                            "type": "text",
+                                            "label": "Phone"
+                                        },
+                                        {
+                                            "name": "fld2GjfvmqfZZzNHe",
+                                            "type": "text",
+                                            "label": "Business Email"
+                                        },
+                                        {
+                                            "name": "fldMEe9RuiQkJ8h7y",
+                                            "type": "number",
+                                            "label": "Rating"
+                                        },
+                                        {
+                                            "name": "fldqeInPbF1aaiWKD",
+                                            "type": "number",
+                                            "label": "Review Count"
+                                        },
+                                        {
+                                            "mode": "edit",
+                                            "name": "fldEWQreTxMhcqVdM",
+                                            "type": "select",
+                                            "label": "Lead Quality",
+                                            "dynamic": true,
+                                            "options": [
+                                                {
+                                                    "label": "Hot",
+                                                    "value": "Hot"
+                                                },
+                                                {
+                                                    "label": "Warm",
+                                                    "value": "Warm"
+                                                },
+                                                {
+                                                    "label": "Cold",
+                                                    "value": "Cold"
+                                                }
+                                            ],
+                                            "validate": false
+                                        },
+                                        {
+                                            "name": "fldiprehecjtFzOau",
+                                            "type": "text",
+                                            "label": "Key Insights",
+                                            "multiline": true
+                                        },
+                                        {
+                                            "name": "flddF2U1L9B6xGe86",
+                                            "type": "text",
+                                            "label": "Outreach Strategy",
+                                            "multiline": true
+                                        }
+                                    ],
+                                    "type": "collection",
+                                    "label": "Record"
+                                }
+                            ]
+                        },
+                        "record": {
+                            "nested": {
+                                "fldEWQreTxMhcqVdM": {
+                                    "mode": "edit"
+                                }
+                            }
+                        },
+                        "typecast": {
+                            "mode": "chose"
+                        },
+                        "useColumnId": {
+                            "mode": "chose"
+                        }
+                    },
+                    "parameters": {
+                        "__IMTCONN__": {
+                            "data": {
+                                "scoped": "true",
+                                "connection": "airtable3"
+                            },
+                            "label": "My Airtable OAuth connection (User ID: usrp9i5DZEB2TFnDO)"
+                        }
+                    }
+                },
+                "parameters": [
+                    {
+                        "name": "__IMTCONN__",
+                        "type": "account:airtable3,airtable2",
+                        "label": "Connection",
+                        "required": true
+                    }
+                ],
+                "expect": [
+                    {
+                        "name": "base",
+                        "type": "select",
+                        "label": "Base",
+                        "required": true
+                    },
+                    {
+                        "name": "typecast",
+                        "type": "boolean",
+                        "label": "Smart links",
+                        "required": true
+                    },
+                    {
+                        "name": "useColumnId",
+                        "type": "boolean",
+                        "label": "Use Column ID",
+                        "required": true
+                    },
+                    {
+                        "name": "table",
+                        "type": "select",
+                        "label": "Table",
+                        "required": true
+                    },
+                    {
+                        "name": "record",
+                        "spec": [
+                            {
+                                "name": "fldghSqn6Fl5ENy2Q",
+                                "type": "text",
+                                "label": "Business Name"
+                            },
+                            {
+                                "name": "fldWFDAWYimj4TtV8",
+                                "type": "text",
+                                "label": "Address"
+                            },
+                            {
+                                "name": "fldTv22zKvWaQHQAJ",
+                                "type": "text",
+                                "label": "Industry"
+                            },
+                            {
+                                "name": "fldib7LUj8LoqXJcF",
+                                "type": "text",
+                                "label": "Website"
+                            },
+                            {
+                                "name": "fld2EGoz3PvfhYUoY",
+                                "type": "text",
+                                "label": "Phone"
+                            },
+                            {
+                                "name": "fld2GjfvmqfZZzNHe",
+                                "type": "text",
+                                "label": "Business Email"
+                            },
+                            {
+                                "name": "fldMEe9RuiQkJ8h7y",
+                                "type": "number",
+                                "label": "Rating"
+                            },
+                            {
+                                "name": "fldqeInPbF1aaiWKD",
+                                "type": "number",
+                                "label": "Review Count"
+                            },
+                            {
+                                "mode": "edit",
+                                "name": "fldEWQreTxMhcqVdM",
+                                "type": "select",
+                                "label": "Lead Quality"
+                            },
+                            {
+                                "name": "fldiprehecjtFzOau",
+                                "type": "text",
+                                "label": "Key Insights"
+                            },
+                            {
+                                "name": "flddF2U1L9B6xGe86",
+                                "type": "text",
+                                "label": "Outreach Strategy"
+                            }
+                        ],
+                        "type": "collection",
+                        "label": "Record"
+                    }
+                ],
+                "interface": [
+                    {
+                        "name": "id",
+                        "type": "text",
+                        "label": "ID"
+                    },
+                    {
+                        "name": "createdTime",
+                        "type": "date",
+                        "label": "Created Time"
+                    },
+                    {
+                        "name": "Business Name",
+                        "type": "text",
+                        "label": "Business Name"
+                    },
+                    {
+                        "name": "Address",
+                        "type": "text",
+                        "label": "Address",
+                        "multiline": true
+                    },
+                    {
+                        "name": "Industry",
+                        "type": "text",
+                        "label": "Industry"
+                    },
+                    {
+                        "name": "Website",
+                        "type": "text",
+                        "label": "Website"
+                    },
+                    {
+                        "name": "Phone",
+                        "type": "text",
+                        "label": "Phone"
+                    },
+                    {
+                        "name": "Business Email",
+                        "type": "text",
+                        "label": "Business Email"
+                    },
+                    {
+                        "name": "Rating",
+                        "type": "number",
+                        "label": "Rating"
+                    },
+                    {
+                        "name": "Review Count",
+                        "type": "number",
+                        "label": "Review Count"
+                    },
+                    {
+                        "name": "Lead Quality",
+                        "type": "text",
+                        "label": "Lead Quality"
+                    },
+                    {
+                        "name": "Key Insights",
+                        "type": "text",
+                        "label": "Key Insights",
+                        "multiline": true
+                    },
+                    {
+                        "name": "Outreach Strategy",
+                        "type": "text",
+                        "label": "Outreach Strategy",
+                        "multiline": true
+                    },
+                    {
+                        "name": "Date Added",
+                        "type": "date",
+                        "label": "Date Added"
+                    }
+                ]
+            }
+        },
+        {
+            "id": 12,
+            "module": "builtin:BasicAggregator",
+            "version": 1,
+            "parameters": {
+                "feeder": 3
+            },
+            "mapper": {
+                "id": "{{1.id}}",
+                "cid": "{{2.cid}}",
+                "fid": "{{2.fid}}",
+                "url": "{{2.url}}",
+                "city": "{{2.city}}",
+                "meta": "{{1.meta}}",
+                "rank": "{{2.rank}}",
+                "Phone": "{{11.Phone}}",
+                "actId": "{{1.actId}}",
+                "array": "{{20.array}}",
+                "clean": "{{9.clean}}",
+                "depth": "{{2.depth}}",
+                "kgmid": "{{2.kgmid}}",
+                "phone": "{{2.phone}}",
+                "price": "{{2.price}}",
+                "state": "{{2.state}}",
+                "stats": "{{1.stats}}",
+                "title": "{{2.title}}",
+                "Rating": "{{11.Rating}}",
+                "domain": "{{2.domain}}",
+                "emails": "{{2.emails}}",
+                "phones": "{{2.phones}}",
+                "result": "{{8.result}}",
+                "status": "{{1.status}}",
+                "street": "{{2.street}}",
+                "userId": "{{1.userId}}",
+                "Address": "{{11.Address}}",
+                "Website": "{{11.Website}}",
+                "actorId": "{{1.actorId}}",
+                "address": "{{2.address}}",
+                "buildId": "{{1.buildId}}",
+                "options": "{{1.options}}",
+                "placeId": "{{2.placeId}}",
+                "reddits": "{{2.reddits}}",
+                "reviews": "{{2.reviews}}",
+                "threads": "{{2.threads}}",
+                "tiktoks": "{{2.tiktoks}}",
+                "website": "{{2.website}}",
+                "Industry": "{{11.Industry}}",
+                "discords": "{{2.discords}}",
+                "exitCode": "{{1.exitCode}}",
+                "hotelAds": "{{2.hotelAds}}",
+                "imageUrl": "{{2.imageUrl}}",
+                "insights": "{{10.insights}}",
+                "language": "{{2.language}}",
+                "location": "{{2.location}}",
+                "twitters": "{{2.twitters}}",
+                "youtubes": "{{2.youtubes}}",
+                "facebooks": "{{2.facebooks}}",
+                "gasPrices": "{{2.gasPrices}}",
+                "linkedIns": "{{2.linkedIns}}",
+                "scrapedAt": "{{2.scrapedAt}}",
+                "snapchats": "{{2.snapchats}}",
+                "startedAt": "{{1.startedAt}}",
+                "telegrams": "{{2.telegrams}}",
+                "whatsapps": "{{2.whatsapps}}",
+                "Date Added": "{{11.`Date Added`}}",
+                "candidates": "{{8.candidates}}",
+                "categories": "{{2.categories}}",
+                "consoleUrl": "{{1.consoleUrl}}",
+                "finishedAt": "{{1.finishedAt}}",
+                "instagrams": "{{2.instagrams}}",
+                "pinterests": "{{2.pinterests}}",
+                "placesTags": "{{2.placesTags}}",
+                "postalCode": "{{2.postalCode}}",
+                "responseId": "{{8.responseId}}",
+                "totalScore": "{{2.totalScore}}",
+                "buildNumber": "{{1.buildNumber}}",
+                "countryCode": "{{2.countryCode}}",
+                "createdTime": "{{11.createdTime}}",
+                "imagesCount": "{{2.imagesCount}}",
+                "pricingInfo": "{{1.pricingInfo}}",
+                "reviewsTags": "{{2.reviewsTags}}",
+                "scrapedUrls": "{{2.scrapedUrls}}",
+                "Key Insights": "{{11.`Key Insights`}}",
+                "Lead Quality": "{{11.`Lead Quality`}}",
+                "Review Count": "{{11.`Review Count`}}",
+                "__IMTINDEX__": "{{2.`__IMTINDEX__`}}",
+                "categoryName": "{{2.categoryName}}",
+                "containerUrl": "{{1.containerUrl}}",
+                "lead_quality": "{{10.lead_quality}}",
+                "modelVersion": "{{8.modelVersion}}",
+                "neighborhood": "{{2.neighborhood}}",
+                "openingHours": "{{2.openingHours}}",
+                "reviewsCount": "{{2.reviewsCount}}",
+                "searchString": "{{2.searchString}}",
+                "Business Name": "{{11.`Business Name`}}",
+                "__IMTLENGTH__": "{{2.`__IMTLENGTH__`}}",
+                "generalAccess": "{{1.generalAccess}}",
+                "googleFoodUrl": "{{2.googleFoodUrl}}",
+                "searchPageUrl": "{{2.searchPageUrl}}",
+                "statusMessage": "{{1.statusMessage}}",
+                "usageMetadata": "{{8.usageMetadata}}",
+                "usageTotalUsd": "{{1.usageTotalUsd}}",
+                "Business Email": "{{11.`Business Email`}}",
+                "additionalInfo": "{{2.additionalInfo}}",
+                "imageCategories": "{{2.imageCategories}}",
+                "isAdvertisement": "{{2.isAdvertisement}}",
+                "leadsEnrichment": "{{2.leadsEnrichment}}",
+                "phonesUncertain": "{{2.phonesUncertain}}",
+                "defaultDatasetId": "{{1.defaultDatasetId}}",
+                "peopleAlsoSearch": "{{2.peopleAlsoSearch}}",
+                "phoneUnformatted": "{{2.phoneUnformatted}}",
+                "Outreach Strategy": "{{11.`Outreach Strategy`}}",
+                "claimThisBusiness": "{{2.claimThisBusiness}}",
+                "outreach_strategy": "{{10.outreach_strategy}}",
+                "permanentlyClosed": "{{2.permanentlyClosed}}",
+                "temporarilyClosed": "{{2.temporarilyClosed}}",
+                "chargedEventCounts": "{{1.chargedEventCounts}}",
+                "defaultRequestQueueId": "{{1.defaultRequestQueueId}}",
+                "defaultKeyValueStoreId": "{{1.defaultKeyValueStoreId}}",
+                "isStatusMessageTerminal": "{{1.isStatusMessageTerminal}}",
+                "platformUsageBillingModel": "{{1.platformUsageBillingModel}}",
+                "accountedChargedEventCounts": "{{1.accountedChargedEventCounts}}"
+            },
+            "metadata": {
+                "designer": {
+                    "x": 3067,
+                    "y": 26
+                },
+                "restore": {
+                    "extra": {
+                        "feeder": {
+                            "label": "Iterator [3]"
+                        },
+                        "target": {
+                            "label": "Custom"
+                        }
+                    }
+                }
+            }
+        },
+        {
+            "id": 13,
+            "module": "google-email:sendAnEmail",
+            "version": 4,
+            "parameters": {
+                "__IMTCONN__": 13249419
+            },
+            "mapper": {
+                "to": [
+                    "oghosanosawema@gmail.com"
+                ],
+                "subject": " New Leads Ready for Review",
+                "bodyType": "collection",
+                "contents": [
+                    {
+                        "text": "Hi Team,\n\nYour lead enrichment is complete!\nBatch Summary:\n• Total Leads Processed: {{length(12.array)}}\n• Enriched with: Company data, contact emails, AI insights\n\n🔗 View in Airtable:\nhttps://airtable.com/apphzB4bqKOmp8suv/tblmVbh5kmr6fzdhk/viwvj8olPvMloI53S\n\nLeads are categorized by quality (Hot/Warm/Cold) and include:\n✓ Decision-maker contact info\n✓ Company intelligence\n✓ Personalized outreach strategies\n✓ Identified pain points\n\nReady to start outreach!\n\n\n",
+                        "image": {}
+                    }
+                ],
+                "signature": "Best,\nPrincess"
+            },
+            "metadata": {
+                "designer": {
+                    "x": 3417,
+                    "y": 22
+                },
+                "restore": {
+                    "expect": {
+                        "cc": {
+                            "mode": "chose"
+                        },
+                        "to": {
+                            "mode": "chose",
+                            "items": [
+                                null
+                            ]
+                        },
+                        "bcc": {
+                            "mode": "chose"
+                        },
+                        "from": {
+                            "mode": "chose"
+                        },
+                        "bodyType": {
+                            "label": "Collection of contents (text, images, etc.)"
+                        },
+                        "contents": {
+                            "mode": "chose",
+                            "items": [
+                                null
+                            ]
+                        },
+                        "signature": {
+                            "mode": "edit"
+                        },
+                        "attachments": {
+                            "mode": "chose"
+                        },
+                        "emailHeaders": {
+                            "mode": "chose"
+                        }
+                    },
+                    "parameters": {
+                        "__IMTCONN__": {
+                            "data": {
+                                "scoped": "true",
+                                "connection": "google-email"
+                            },
+                            "label": "My Gmail connection (princessnosawema@gmail.com)"
+                        }
+                    }
+                },
+                "parameters": [
+                    {
+                        "name": "__IMTCONN__",
+                        "type": "account:google-email",
+                        "label": "Connection",
+                        "required": true
+                    }
+                ],
+                "expect": [
+                    {
+                        "name": "to",
+                        "spec": {
+                            "name": "value",
+                            "type": "email",
+                            "label": "Recipient email address",
+                            "required": true,
+                            "validate": true
+                        },
+                        "type": "array",
+                        "label": "To",
+                        "required": true
+                    },
+                    {
+                        "name": "subject",
+                        "type": "text",
+                        "label": "Subject"
+                    },
+                    {
+                        "name": "bodyType",
+                        "type": "select",
+                        "label": "Body type",
+                        "required": true,
+                        "validate": {
+                            "enum": [
+                                "rawHtml",
+                                "collection"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "attachments",
+                        "spec": {
+                            "name": "value",
+                            "spec": [
+                                {
+                                    "name": "filename",
+                                    "type": "filename",
+                                    "label": "File name",
+                                    "required": true,
+                                    "semantic": "file:name"
+                                },
+                                {
+                                    "name": "data",
+                                    "type": "buffer",
+                                    "label": "Data",
+                                    "required": true,
+                                    "semantic": "file:data"
+                                }
+                            ],
+                            "type": "collection",
+                            "label": "Attachment"
+                        },
+                        "type": "array",
+                        "label": "Attachments"
+                    },
+                    {
+                        "name": "from",
+                        "type": "select",
+                        "label": "From"
+                    },
+                    {
+                        "name": "cc",
+                        "spec": {
+                            "name": "value",
+                            "type": "email",
+                            "label": "Recipient email address",
+                            "required": true
+                        },
+                        "type": "array",
+                        "label": "CC recipients"
+                    },
+                    {
+                        "name": "bcc",
+                        "spec": {
+                            "name": "value",
+                            "type": "email",
+                            "label": "Recipient email address",
+                            "required": true
+                        },
+                        "type": "array",
+                        "label": "BCC recipients"
+                    },
+                    {
+                        "name": "emailHeaders",
+                        "spec": {
+                            "name": "value",
+                            "spec": [
+                                {
+                                    "name": "key",
+                                    "type": "text",
+                                    "label": "Key",
+                                    "required": true
+                                },
+                                {
+                                    "name": "value",
+                                    "type": "text",
+                                    "label": "Value"
+                                }
+                            ],
+                            "type": "collection",
+                            "label": "Email header"
+                        },
+                        "type": "array",
+                        "label": "Additional email headers"
+                    },
+                    {
+                        "name": "contents",
+                        "spec": {
+                            "name": "value",
+                            "spec": [
+                                {
+                                    "name": "text",
+                                    "type": "text",
+                                    "label": "Text"
+                                },
+                                {
+                                    "name": "image",
+                                    "spec": [
+                                        {
+                                            "name": "filename",
+                                            "type": "filename",
+                                            "label": "File name",
+                                            "semantic": "file:name"
+                                        },
+                                        {
+                                            "name": "data",
+                                            "type": "buffer",
+                                            "label": "Data",
+                                            "semantic": "file:data"
+                                        },
+                                        {
+                                            "name": "width",
+                                            "type": "uinteger",
+                                            "label": "Width"
+                                        },
+                                        {
+                                            "name": "height",
+                                            "type": "uinteger",
+                                            "label": "Height"
+                                        }
+                                    ],
+                                    "type": "collection",
+                                    "label": "Image"
+                                }
+                            ],
+                            "type": "collection",
+                            "label": "Content"
+                        },
+                        "type": "array",
+                        "label": "Body contents"
+                    },
+                    {
+                        "name": "signature",
+                        "type": "select",
+                        "label": "Signature content"
+                    }
+                ]
+            }
+        }
+    ],
+    "metadata": {
+        "instant": true,
+        "version": 1,
+        "scenario": {
+            "roundtrips": 1,
+            "maxErrors": 3,
+            "autoCommit": true,
+            "autoCommitTriggerLast": true,
+            "sequential": false,
+            "slots": null,
+            "confidential": false,
+            "dataloss": false,
+            "dlq": false,
+            "freshVariables": false
+        },
+        "designer": {
+            "orphans": []
+        },
+        "zone": "eu2.make.com",
+        "notes": []
+    }
+}
